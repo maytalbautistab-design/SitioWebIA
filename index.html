@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<!-- =====================================================
+    NEON GENESIS EVANGELION — Sitio de fans
+    Archivo: index.html
+    Estructura: HTML5 semántico (header, nav, main, section,
+    article, aside, footer). Estilos en styles.css.
+    Interactividad (JS) se agregará en una siguiente fase.
+    ===================================================== -->
+<html lang="es">
+<head>
+  <!-- Codificación y adaptación a pantallas móviles -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO básico -->
+  <title>Neon Genesis Evangelion | Sitio de fans</title>
+  <meta name="description" content="Sitio dedicado a Neon Genesis Evangelion: sinopsis, personajes, Evas, Ángeles y la cronología completa de la franquicia.">
+  <meta name="theme-color" content="#0a0612">
+
+  <!-- Tipografías de Google Fonts:
+      Shippori Mincho -> serif elegante, evoca las tarjetas de título del anime
+      Rajdhani        -> texto de lectura, estilo técnico
+      Share Tech Mono -> etiquetas y datos, estilo terminal NERV -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Enlace de accesibilidad: permite saltar la navegación con teclado -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- =====================================================
+      ENCABEZADO: logotipo + navegación principal
+      ===================================================== -->
+  <header class="site-header" id="inicio-header">
+    <div class="container header-inner">
+      <!-- Marca / logotipo del sitio -->
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">▲</span>
+        <span class="brand-text">EVANGELION<small>FAN ARCHIVE</small></span>
+      </a>
+
+      <!-- Navegación principal: enlaces ancla a cada sección -->
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#sinopsis">Sinopsis</a></li>
+          <li><a href="#personajes">Personajes</a></li>
+          <li><a href="#evas">Evas</a></li>
+          <li><a href="#angeles">Ángeles</a></li>
+          <li><a href="#cronologia">Cronología</a></li>
+          <li><a href="#legado">Legado</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================
+      CONTENIDO PRINCIPAL
+      ===================================================== -->
+  <main id="contenido">
+
+    <!-- ---------- HERO: portada del sitio ---------- -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="container hero-inner">
+        <p class="eyebrow">Gainax · Dir. Hideaki Anno · 1995–1996</p>
+        <h1 id="hero-titulo">
+          <span class="title-jp" lang="ja">新世紀エヴァンゲリオン</span>
+          <span class="title-main">Neon Genesis<br>Evangelion</span>
+        </h1>
+        <p class="hero-lead">
+          Quince años después del Segundo Impacto, la humanidad se defiende de unos seres
+          llamados Ángeles… y un adolescente debe decidir si vale la pena subirse al robot.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sinopsis">Iniciar secuencia</a>
+          <a class="btn btn-ghost" href="#personajes">Conocer a los pilotos</a>
+        </div>
+
+        <!-- Datos rápidos de la serie (lista de definición) -->
+        <dl class="stat-bar">
+          <div><dt>Episodios</dt><dd>26</dd></div>
+          <div><dt>Estreno</dt><dd>1995</dd></div>
+          <div><dt>Ambientación</dt><dd>Tokyo-3, 2015</dd></div>
+          <div><dt>Estudio</dt><dd>Gainax</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ---------- SINOPSIS ---------- -->
+    <section class="section" id="sinopsis" aria-labelledby="sinopsis-titulo">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-code">SECCIÓN 01</p>
+          <h2 id="sinopsis-titulo">Sinopsis</h2>
+        </header>
+
+        <div class="split">
+          <!-- Texto principal de la sinopsis -->
+          <article class="prose">
+            <p>
+              En el año 2015, la Tierra aún se recupera de una catástrofe global conocida como el
+              Segundo Impacto. Tokyo-3, una ciudad fortificada, es atacada periódicamente por
+              criaturas gigantes denominadas <strong>Ángeles</strong>.
+            </p>
+            <p>
+              La organización <strong>NERV</strong> es la única capaz de enfrentarlos, gracias a las
+              unidades <strong>Evangelion</strong>: biomáquinas que solo pueden ser pilotadas por
+              adolescentes seleccionados. Shinji Ikari, de 14 años, es reclutado por su distante padre
+              para pilotar la Unidad 01.
+            </p>
+            <p>
+              Lo que comienza como una serie de acción mecha se transforma en una profunda
+              exploración de la soledad, la comunicación y el miedo a ser herido.
+            </p>
+          </article>
+
+          <!-- Panel lateral con temas clave -->
+          <aside class="panel" aria-label="Temas principales">
+            <h3 class="panel-title">Temas clave</h3>
+            <ul class="tag-list">
+              <li>Soledad</li>
+              <li>Identidad</li>
+              <li>Trauma familiar</li>
+              <li>Psicología</li>
+              <li>Simbolismo religioso</li>
+              <li>Dilema del erizo</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- PERSONAJES ---------- -->
+    <section class="section section-alt" id="personajes" aria-labelledby="personajes-titulo">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-code">SECCIÓN 02</p>
+          <h2 id="personajes-titulo">Personajes</h2>
+          <p class="section-intro">Pilotos, mandos de NERV y figuras clave de la historia.</p>
+        </header>
+
+        <!-- Cuadrícula de tarjetas; cada personaje es un <article> independiente.
+          La clase modificadora (char-shinji, etc.) define su color de acento. -->
+        <div class="card-grid">
+
+          <article class="card char-shinji">
+            <p class="card-tag">Tercer Niño · Eva-01</p>
+            <h3>Shinji Ikari</h3>
+            <p>Un chico introvertido que carga con el abandono de su padre y la presión de ser el piloto del que depende el mundo.</p>
+            <img src="imgs/shinji.jpg" alt="imagen de shinji">
+          </article>
+
+          <article class="card char-rei">
+            <p class="card-tag">Primer Niño · Eva-00</p>
+            <h3>Rei Ayanami</h3>
+            <p>Piloto reservada y enigmática, cuyo origen es uno de los grandes secretos de NERV.</p>
+            <img src="imgs/rei.jpg" alt="imagen de rei">
+          </article>
+
+          <article class="card char-asuka">
+            <p class="card-tag">Segundo Niño · Eva-02</p>
+            <h3>Asuka Langley Soryu</h3>
+            <p>Piloto prodigio, orgullosa y competitiva, que esconde una profunda necesidad de reconocimiento.</p>
+            <img src="imgs/asuka.webp" alt="imagen de asuka">
+          </article>
+
+          <article class="card char-misato">
+            <p class="card-tag">Directora de operaciones · NERV</p>
+            <h3>Misato Katsuragi</h3>
+            <p>Estratega audaz y tutora de Shinji; detrás de su carácter desenfadado hay heridas del pasado.</p>
+            <img src="imgs/misato2.jpg" alt="imagen de misato">
+          </article>
+
+          <article class="card char-gendo">
+            <p class="card-tag">Comandante supremo · NERV</p>
+            <h3>Gendo Ikari</h3>
+            <p>Líder frío y calculador de NERV, con un plan propio que pocos conocen.</p>
+            <img src="imgs/gendodeverdad.jpg" alt="imagen de gendo">
+          </article>
+
+          <article class="card char-kaworu">
+            <p class="card-tag">Quinto Niño</p>
+            <h3>Kaworu Nagisa</h3>
+            <p>Un enigmático joven que aparece tarde en la historia y deja una huella inolvidable en Shinji.</p>
+            <img src="imgs/kaworu.jpg" alt="imagen de kaworu">
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- EVAS ---------- -->
+    <section class="section" id="evas" aria-labelledby="evas-titulo">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-code">SECCIÓN 03</p>
+          <h2 id="evas-titulo">Unidades Evangelion</h2>
+          <p class="section-intro">Armas biomecánicas diseñadas para enfrentarse a los Ángeles.</p>
+        </header>
+
+        <!-- Tabla semántica con los datos de cada unidad -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="visually-hidden">Comparativa de las unidades Evangelion principales</caption>
+            <thead>
+              <tr>
+                <th scope="col">Unidad</th>
+                <th scope="col">Piloto</th>
+                <th scope="col">Color distintivo</th>
+                <th scope="col">Rol</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Eva-00</th>
+                <td>Rei Ayanami</td>
+                <td><span class="dot dot-blue" aria-hidden="true"></span> Azul</td>
+                <td>Prototipo</td>
+              </tr>
+              <tr>
+                <th scope="row">Eva-01</th>
+                <td>Shinji Ikari</td>
+                <td><span class="dot dot-purple" aria-hidden="true"></span> Morado y verde</td>
+                <td>Unidad de pruebas</td>
+              </tr>
+              <tr>
+                <th scope="row">Eva-02</th>
+                <td>Asuka Langley Soryu</td>
+                <td><span class="dot dot-red" aria-hidden="true"></span> Rojo</td>
+                <td>Producción personalizada</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- ÁNGELES ---------- -->
+    <section class="section section-alt" id="angeles" aria-labelledby="angeles-titulo">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-code">SECCIÓN 04</p>
+          <h2 id="angeles-titulo">Ángeles</h2>
+          <p class="section-intro">Seres de origen desconocido con un núcleo rojo y un campo AT.</p>
+        </header>
+
+        <!-- Lista de ángeles destacados -->
+        <ol class="angel-list">
+          <li><span class="angel-id">3.º</span><strong>Sachiel</strong> — El primer Ángel en atacar Tokyo-3.</li>
+          <li><span class="angel-id">4.º</span><strong>Shamshel</strong> — Ataca con látigos de energía.</li>
+          <li><span class="angel-id">5.º</span><strong>Ramiel</strong> — Un octaedro con un rayo de partículas devastador.</li>
+          <li><span class="angel-id">16.º</span><strong>Zeruel</strong> — Uno de los enfrentamientos más intensos de la serie.</li>
+          <li><span class="angel-id">17.º</span><strong>Tabris</strong> — El último Ángel.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ---------- CRONOLOGÍA ---------- -->
+    <section class="section" id="cronologia" aria-labelledby="cronologia-titulo">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-code">SECCIÓN 05</p>
+          <h2 id="cronologia-titulo">Cronología de la franquicia</h2>
+        </header>
+
+        <!-- Línea de tiempo: lista ordenada con <time> para cada hito -->
+        <ol class="timeline">
+          <li>
+            <time datetime="1995-10">1995</time>
+            <h3>Serie original</h3>
+            <p>Se estrenan los 26 episodios de Neon Genesis Evangelion.</p>
+          </li>
+          <li>
+            <time datetime="1997-03">1997</time>
+            <h3>Death &amp; Rebirth</h3>
+            <p>Película que resume la serie y adelanta parte del desenlace.</p>
+          </li>
+          <li>
+            <time datetime="1997-07">1997</time>
+            <h3>The End of Evangelion</h3>
+            <p>El final alternativo de la historia, en formato largometraje.</p>
+          </li>
+          <li>
+            <time datetime="2007-09">2007</time>
+            <h3>Rebuild: 1.0</h3>
+            <p><em>You Are (Not) Alone</em>. Comienza la tetralogía de reimaginación.</p>
+          </li>
+          <li>
+            <time datetime="2009-06">2009</time>
+            <h3>Rebuild: 2.0</h3>
+            <p><em>You Can (Not) Advance</em>.</p>
+          </li>
+          <li>
+            <time datetime="2012-11">2012</time>
+            <h3>Rebuild: 3.0</h3>
+            <p><em>You Can (Not) Redo</em>.</p>
+          </li>
+          <li>
+            <time datetime="2021-03">2021</time>
+            <h3>Rebuild: 3.0+1.0</h3>
+            <p><em>Thrice Upon a Time</em>. Cierre de la saga.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ---------- LEGADO ---------- -->
+    <section class="section section-alt" id="legado" aria-labelledby="legado-titulo">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-code">SECCIÓN 06</p>
+          <h2 id="legado-titulo">Legado e impacto</h2>
+        </header>
+
+        <div class="split">
+          <article class="prose">
+            <p>
+              Evangelion redefinió el género mecha y abrió la puerta a un anime más introspectivo,
+              influyendo en generaciones de creadores. Su estética, su música y sus símbolos siguen
+              siendo reconocibles décadas después.
+            </p>
+          </article>
+
+          <!-- Cita destacada -->
+          <blockquote class="quote">
+            <p>«Congratulations!»</p>
+            <footer>— Final de la serie, episodio 26</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+    PIE DE PÁGINA
+    ===================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Sitio de fans sin fines de lucro. <em>Neon Genesis Evangelion</em> © Gainax / Khara.</p>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- Aquí se enlazará el JavaScript en la siguiente fase:
+  <script src="script.js" defer></script> -->
+</body>
+</html>

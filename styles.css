@@ -1,0 +1,351 @@
+/* =====================================================
+  NEON GENESIS EVANGELION — Hoja de estilos
+  Archivo: styles.css
+  Índice:
+    1. Variables (paleta, tipografía, espaciado)
+    2. Reset y base
+    3. Utilidades y layout
+    4. Encabezado y navegación
+    5. Hero
+    6. Secciones y componentes
+    7. Pie de página
+    8. Responsive y accesibilidad
+   ===================================================== */
+
+/* ---------- 1. VARIABLES ----------
+  Paleta inspirada en el Eva-01 y en la interfaz de NERV:
+   morado profundo + verde neón + naranja de alerta sobre negro. */
+:root {
+  /* Fondos */
+  --bg:          #0a0612;   /* negro violáceo */
+  --bg-alt:      #120b22;   /* secciones alternas */
+  --surface:     #1a1130;   /* tarjetas */
+  --surface-2:   #241845;
+
+  /* Colores de marca */
+  --purple:      #7b3fe4;   /* Eva-01 */
+  --purple-deep: #4b2a7b;
+  --green:       #9dff3a;   /* verde neón Eva-01 */
+  --orange:      #ff6a00;   /* alertas NERV */
+  --red:         #e3262d;   /* Eva-02 */
+  --blue:        #3aa9ff;   /* Eva-00 */
+
+  /* Texto */
+  --text:        #e9e4f5;
+  --text-muted:  #a79cc4;
+
+  /* Bordes y brillos */
+  --line:        rgba(157, 255, 58, 0.22);
+  --glow-green:  0 0 18px rgba(157, 255, 58, 0.35);
+  --glow-purple: 0 0 28px rgba(123, 63, 228, 0.45);
+
+  /* Tipografías */
+  --font-title:  "Shippori Mincho", "Times New Roman", serif;
+  --font-body:   "Rajdhani", system-ui, sans-serif;
+  --font-mono:   "Share Tech Mono", ui-monospace, monospace;
+
+  /* Layout */
+  --radius:      4px;
+  --max-width:   1120px;
+}
+
+/* ---------- 2. RESET Y BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;   /* evita que el header fijo tape los títulos */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  /* Líneas de escaneo sutiles, como un monitor CRT */
+  background-image: repeating-linear-gradient(
+    0deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 3px
+  );
+}
+
+img, svg { max-width: 100%; display: block; }
+
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+h1, h2, h3 { font-family: var(--font-title); line-height: 1.15; margin: 0 0 .5em; }
+p { margin: 0 0 1em; }
+ul, ol { margin: 0; padding: 0; }
+
+/* ---------- 3. UTILIDADES Y LAYOUT ---------- */
+.container {
+  width: min(100% - 2.5rem, var(--max-width));
+  margin-inline: auto;
+}
+
+/* Oculta visualmente pero mantiene accesible para lectores de pantalla */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Enlace "saltar al contenido": visible solo al enfocar con teclado */
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem;
+  background: var(--orange); color: #000; padding: .5rem 1rem; z-index: 100;
+  font-weight: 700;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Dos columnas: contenido + panel lateral */
+.split {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+
+/* ---------- 4. ENCABEZADO Y NAVEGACIÓN ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(10, 6, 18, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1.5rem; padding-block: .75rem;
+}
+
+.brand { display: flex; align-items: center; gap: .6rem; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.brand-mark { color: var(--orange); font-size: 1.4rem; text-shadow: 0 0 12px var(--orange); }
+.brand-text {
+  font-family: var(--font-title); font-weight: 800; letter-spacing: .08em; line-height: 1;
+  display: flex; flex-direction: column;
+}
+.brand-text small {
+  font-family: var(--font-mono); font-weight: 400; font-size: .65rem;
+  letter-spacing: .3em; color: var(--green); margin-top: .25rem;
+}
+
+.main-nav ul { display: flex; flex-wrap: wrap; gap: 1.4rem; list-style: none; }
+.main-nav a {
+  font-family: var(--font-mono); font-size: .9rem; text-transform: uppercase;
+  letter-spacing: .1em; color: var(--text-muted); padding-block: .25rem;
+  border-bottom: 2px solid transparent; transition: color .2s, border-color .2s;
+}
+.main-nav a:hover { color: var(--green); border-color: var(--green); text-decoration: none; }
+
+/* ---------- 5. HERO ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  padding-block: clamp(4rem, 10vw, 8rem) 3rem;
+  /* Resplandor morado + patrón hexagonal sugerido con gradientes */
+  background:
+    radial-gradient(60% 70% at 80% 10%, rgba(123, 63, 228, .38), transparent 70%),
+    radial-gradient(40% 50% at 10% 90%, rgba(255, 106, 0, .14), transparent 70%),
+    var(--bg);
+}
+/* Rejilla tipo HUD */
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent);
+  opacity: .35;
+}
+.hero-inner { position: relative; }
+
+.eyebrow {
+  font-family: var(--font-mono); color: var(--orange);
+  letter-spacing: .25em; text-transform: uppercase; font-size: .85rem;
+}
+
+.hero h1 { margin-bottom: 1rem; }
+.title-jp {
+  display: block; font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--green); letter-spacing: .4em; font-weight: 500; margin-bottom: .75rem;
+  text-shadow: var(--glow-green);
+}
+.title-main {
+  display: block; font-size: clamp(2.8rem, 9vw, 6.5rem); font-weight: 800;
+  text-transform: uppercase; letter-spacing: .02em;
+  background: linear-gradient(120deg, #fff 20%, #c9a8ff 60%, var(--purple) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.hero-lead { max-width: 56ch; font-size: 1.3rem; color: var(--text-muted); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-block: 2rem 3rem; }
+
+/* Botones */
+.btn {
+  display: inline-block; padding: .8rem 1.6rem; border-radius: var(--radius);
+  font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .12em;
+  font-size: .9rem; border: 1px solid transparent; transition: transform .15s, box-shadow .2s, background .2s;
+}
+.btn:hover { text-decoration: none; transform: translateY(-2px); }
+.btn-primary { background: var(--green); color: #0a0612; font-weight: 700; box-shadow: var(--glow-green); }
+.btn-primary:hover { box-shadow: 0 0 28px rgba(157, 255, 58, .6); }
+.btn-ghost { border-color: var(--purple); color: var(--text); }
+.btn-ghost:hover { background: rgba(123, 63, 228, .2); box-shadow: var(--glow-purple); }
+
+/* Barra de datos rápidos */
+.stat-bar {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px; margin: 0; background: var(--line);
+  border: 1px solid var(--line);
+}
+.stat-bar > div { background: rgba(18, 11, 34, .9); padding: 1rem 1.25rem; }
+.stat-bar dt { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); }
+.stat-bar dd { margin: .2rem 0 0; font-family: var(--font-title); font-size: 1.5rem; font-weight: 700; color: var(--green); }
+
+/* ---------- 6. SECCIONES Y COMPONENTES ---------- */
+.section { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.section-alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
+
+.section-head { margin-bottom: 2.5rem; }
+.section-code {
+  font-family: var(--font-mono); font-size: .8rem; letter-spacing: .3em;
+  color: var(--orange); margin-bottom: .4rem;
+}
+.section-code::before { content: "▮ "; }
+.section-head h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+  padding-bottom: .4rem; border-bottom: 2px solid var(--purple);
+  display: inline-block;
+}
+.section-intro { color: var(--text-muted); margin-top: .75rem; }
+
+.prose p { color: var(--text); }
+.prose strong { color: var(--green); font-weight: 600; }
+
+/* Panel lateral */
+.panel {
+  background: var(--surface); border: 1px solid var(--line);
+  border-left: 4px solid var(--orange); padding: 1.5rem;
+}
+.panel-title { font-family: var(--font-mono); font-size: .9rem; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); }
+
+/* Etiquetas (tags) */
+.tag-list { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+.tag-list li {
+  font-family: var(--font-mono); font-size: .85rem; padding: .3rem .7rem;
+  border: 1px solid var(--purple); border-radius: 999px; color: #d9c6ff;
+  background: rgba(123, 63, 228, .12);
+}
+
+/* Tarjetas de personajes.
+   Cada modificador define --accent, usado en borde, etiqueta y brillo. */
+.card-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;
+}
+.card {
+  --accent: var(--purple);
+  position: relative; background: var(--surface); padding: 1.6rem;
+  border: 1px solid rgba(255, 255, 255, .06); border-top: 3px solid var(--accent);
+  transition: transform .2s, box-shadow .25s;
+  /* Esquina recortada, guiño al diseño de la interfaz NERV */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px -10px var(--accent); }
+.card-tag { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: .6rem; }
+.card h3 { font-size: 1.5rem; }
+.card p:last-child { color: var(--text-muted); margin-bottom: 0; }
+
+.char-shinji { --accent: var(--green); }
+.char-rei    { --accent: var(--blue); }
+.char-asuka  { --accent: var(--red); }
+.char-misato { --accent: #c77dff; }
+.char-gendo  { --accent: var(--orange); }
+.char-kaworu { --accent: #e9e4f5; }
+
+/* Tabla de Evas */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+.data-table { width: 100%; border-collapse: collapse; min-width: 560px; }
+.data-table th, .data-table td { padding: 1rem 1.25rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.data-table thead th {
+  font-family: var(--font-mono); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--orange); background: var(--surface);
+}
+.data-table tbody th { font-family: var(--font-title); color: var(--green); font-size: 1.15rem; }
+.data-table tbody tr:hover { background: rgba(123, 63, 228, .12); }
+
+/* Indicadores de color */
+.dot { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .5rem; vertical-align: middle; }
+.dot-blue   { background: var(--blue);   box-shadow: 0 0 8px var(--blue); }
+.dot-purple { background: var(--purple); box-shadow: 0 0 8px var(--purple); }
+.dot-red    { background: var(--red);    box-shadow: 0 0 8px var(--red); }
+
+/* Lista de Ángeles (usa contador visual propio) */
+.angel-list { list-style: none; display: grid; gap: .75rem; }
+.angel-list li {
+  display: flex; align-items: baseline; gap: 1rem; padding: 1rem 1.25rem;
+  background: var(--surface); border-left: 3px solid var(--orange);
+}
+.angel-list strong { font-family: var(--font-title); font-size: 1.2rem; color: var(--text); }
+.angel-id {
+  font-family: var(--font-mono); font-size: .85rem; color: #0a0612; background: var(--orange);
+  padding: .1rem .5rem; min-width: 3.2rem; text-align: center;
+}
+
+/* Línea de tiempo vertical */
+.timeline { list-style: none; position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: ""; position: absolute; left: .45rem; top: .4rem; bottom: .4rem; width: 2px;
+  background: linear-gradient(var(--green), var(--purple));
+}
+.timeline li { position: relative; margin-bottom: 2rem; }
+.timeline li::before {
+  content: ""; position: absolute; left: -2rem; top: .45rem; width: 1rem; height: 1rem;
+  background: var(--bg); border: 2px solid var(--green); border-radius: 50%;
+  box-shadow: var(--glow-green);
+}
+.timeline time { font-family: var(--font-mono); color: var(--orange); letter-spacing: .15em; }
+.timeline h3 { font-size: 1.4rem; margin-bottom: .2rem; }
+.timeline p { color: var(--text-muted); margin: 0; }
+
+/* Cita destacada */
+.quote {
+  margin: 0; padding: 2rem; background: linear-gradient(135deg, var(--purple-deep), var(--surface));
+  border: 1px solid var(--purple); box-shadow: var(--glow-purple);
+}
+.quote p { font-family: var(--font-title); font-size: 1.8rem; font-weight: 700; margin-bottom: .75rem; }
+.quote footer { font-family: var(--font-mono); font-size: .85rem; color: var(--green); }
+
+/* ---------- 7. PIE DE PÁGINA ---------- */
+.site-footer { padding-block: 2rem; border-top: 1px solid var(--line); background: #06030c; }
+.footer-inner {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+  font-family: var(--font-mono); font-size: .85rem; color: var(--text-muted);
+}
+.footer-inner p { margin: 0; }
+
+/* ---------- 8. RESPONSIVE Y ACCESIBILIDAD ---------- */
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; }
+  .header-inner { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .main-nav ul { gap: .9rem; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 1.05rem; }
+  .angel-list li { flex-direction: column; gap: .4rem; }
+}
+
+/* Respeta a quienes prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
